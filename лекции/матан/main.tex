@@ -1,0 +1,328 @@
+\documentclass[14pt]{extarticle}
+
+\usepackage[english,russian]{babel}
+\usepackage{amssymb}
+\usepackage{amsmath}
+
+\newenvironment{proof}
+{\par\noindent$\triangleright$}
+{\hfill$\square$\par}
+
+\newenvironment{definition}
+{\par\noindent\textbf{Опр }}
+{\par\medskip}
+
+\newenvironment{remark}
+{\par\noindent\textbf{Зам }}
+{\par\medskip}
+
+\newenvironment{statement}
+{\par\noindent\textbf{Утв }}
+{\par\medskip}
+
+\newenvironment{consequence}
+{\par\noindent\textbf{Следствие }}
+{\par\medskip}
+
+\newenvironment{properties}[1]
+{\par\noindent\textbf{Свойства #1 }}
+{\par\medskip}
+
+\newenvironment{theorem}[1]
+{\par\noindent\textbf{Теорема #1 }}
+{\par\medskip}
+
+\newenvironment{lemma}[1]
+{\par\noindent\textbf{Лемма #1 }}
+{\par\medskip}
+
+\newenvironment{not_stated_env}[1]
+{\par\noindent\textbf{#1}}
+{\par\medskip}
+
+\newcommand{\norm}[1]{\Vert #1 \Vert}
+\newcommand{\module}[1]{\vert #1 \vert}
+
+\DeclareMathOperator{\interior}{int}
+
+\begin{document}
+
+% \title{Часть 1}
+% \author{}
+% \date{}
+% \maketitle
+
+\section{Функции от $n$ переменных.\\Многомерный анализ}
+
+\subsection{Пространство $\mathbb{R}^n$}
+\begin{definition}
+    $\mathbb{R}^n=\{(x_1,...,x_n) \,\vert\,x_1,...,x_n\in\mathbb{R}\}$
+\end{definition}
+
+\begin{definition}
+    $x=(x_1,...,x_n)\in\mathbb{R}^n$ - вектор (точка) в пр-ве $\mathbb{R}^n$
+\end{definition}
+
+\begin{statement}
+    \begin{enumerate}
+        \item $x+y=(x_1+y_1,...,x_n+y_n)\in\mathbb{R}^n$
+        \item $\alpha x=(\alpha x_1,...,\alpha x_n)\in\mathbb{R}^n$
+        \item $\vec{0}=(0,...,0)\in\mathbb{R}^n$
+    \end{enumerate}
+\end{statement}
+
+\subsubsection{Скалярное произведение}
+
+\begin{definition}
+    $$\forall x,y\in\mathbb{R}^n: (x,y)=\sum\limits_{i=1}^{n}x_iy_i=x_1y_1+...+x_ny_n\in\mathbb{R}$$
+\end{definition}
+
+\newpage
+\begin{properties}{скалярного произведения}\\
+    $\forall x,y,z\in\mathbb{R}^n,\; a\in\mathbb{R}$
+    \begin{enumerate}
+        \item $(x,x)\geq0,\; (x,x)=0\iff x=\vec{0}$
+        \item $(x,y)=(y,x)$
+        \item $(ax,y)=(x,ay)=a(x,y),\; a\in\mathbb{R}$
+        \item $(x+y,z)=(x,z)+(y,z)$
+    \end{enumerate}    
+\end{properties}
+
+\subsubsection{Норма вектора в $\mathbb{R}^n$}
+
+\begin{definition}
+    $$\norm{x}=\sqrt{(x,x)}=\sqrt{\sum\limits_{i=1}^{n}x_i^2}$$
+\end{definition}
+
+\begin{properties}{нормы вектора}\\
+    $\forall x,y\in\mathbb{R}^n, a\in\mathbb{R}$
+    \begin{enumerate}
+        \item $\norm{x}\geq0,\; \norm{x}=0\iff x=\vec{0}$
+        \item $\norm{ax}=\module{a}\cdot\norm{x}$
+        \item $\norm{x+y}\leq\norm{x}+\norm{y}$
+    \end{enumerate}
+\end{properties}
+
+\newpage
+\subsubsection{Неравенство Коши-Буняковского}
+
+\begin{theorem}{(нер-во К.-Б.)}\\
+    $\forall x,y\in\mathbb{R}^n:$
+    $$(x,y)^2\leq\norm{x}^2\cdot\norm{y}^2$$
+    $$\big(\sum\limits_{i=1}^{n}x_iy_i\big)^2\leq\big(\sum\limits_{i=1}^{n}x_i^2\big)^2\cdot\big(\sum\limits_{i=1}^{n}y_i^2\big)^2$$
+\end{theorem}
+
+\begin{proof}
+
+    Пусть $x,y\in\mathbb{R}^n$,
+    $$f(t)=(x+ty, x+ty)$$
+    
+    Тогда, по св-вам ск. пр-я в-ров:
+    $$f(t)=(x+ty, x+ty)=$$
+    $$=(x,x)+2t(x,y)+t^2(y,y)=$$
+    $$=\norm{x}^2+2t(x,y)+t^2\norm{y}^2$$
+
+    Т.к. $f(t)\geq0\implies D\leq0$, 
+
+    $$4(x,y)^2-4\norm{x}^2\norm{y}^2\leq0$$
+    $$(x,y)^2\leq\norm{x}^2\cdot\norm{y}^2$$
+    $$\big(\sum\limits_{i=1}^{n}x_iy_i\big)^2\leq\big(\sum\limits_{i=1}^{n}x_i^2\big)^2\cdot\big(\sum\limits_{i=1}^{n}y_i^2\big)^2$$
+    
+\end{proof}
+
+\newpage
+\begin{theorem}{(нер-во К.-Б. для сумм)}
+    $$\sqrt{\sum\limits_{i=1}^{n}(x_i+y_i)^2}\leq\sqrt{\sum\limits_{i=1}^{n}x_i^2}+\sqrt{\sum\limits_{i=1}^{n}y_i^2}$$
+\end{theorem}
+
+\begin{proof}
+
+    $$\sum\limits_{i=1}^{n}(x_i+y_i)^2=\sum\limits_{i=1}^{n}x_i^2+\sum\limits_{i=1}^{n}y_i^2+2\sum\limits_{i=1}^{n}x_iy_i\leq\text{(по нер-ву К.-Б.)}$$
+    $$\leq\sum\limits_{i=1}^{n}x_i^2+\sum\limits_{i=1}^{n}y_i^2+2\sqrt{\big(\sum\limits_{i=1}^{n}x_i^2\big)}\cdot\sqrt{\big(\sum\limits_{i=1}^{n}y_i^2\big)}=$$
+    $$=\left(\sqrt{\sum\limits_{i=1}^{n}x_i^2}+\sqrt{\sum\limits_{i=1}^{n}y_i^2}\right)^2$$
+
+    Извлечем корень и получим утв-е теоремы
+    
+\end{proof}
+
+\newpage
+\subsection{Сходимость в $\mathbb{R}^n$. Предел последовательности}
+
+Пусть $x^{(k)}=(x_1^{(k)},...,x_n^{(k)}),k=1,2,...,$ - посл-ть в-ров из $\mathbb{R}^n$, $a\in\mathbb{R}^n$
+
+\begin{definition}
+    $$a=\lim\limits_{k\to\infty}x^{(k)}\iff \forall\varepsilon>0\;\exists k_\varepsilon\in\mathbb{N}: \forall k>k_\varepsilon\; (\norm{x^{(k)}-a}<\varepsilon)$$
+    или
+    $$a=\lim\limits_{k\to\infty}x^{(k)}\iff \forall\varepsilon>0\;\exists k_\varepsilon\in\mathbb{N}: \forall k>k_\varepsilon\; (\rho(x^{(k)},a)<\varepsilon)$$
+    $$\rho(x,y)=\norm{x-y}$$
+\end{definition}
+
+\begin{definition}
+    $x^{(k)}$ - ограничена $\iff \exists c>0: \forall k\in\mathbb{N}\; (\norm{x^{(k)}}\leq c)$
+\end{definition}
+
+\begin{statement}
+    Посл-ть сх-ся $\implies$ посл-ть огр-на
+\end{statement}
+\vspace{20pt}
+\begin{theorem}\\
+    $$\max\limits_{i=1,...,n}\module{x_i}\leq\norm{x}\leq\sqrt{n}\max\limits_{i=1,...,n}\module{x_i}$$
+\end{theorem}
+
+\begin{proof}
+
+    \begin{enumerate}
+        \item $$\norm{x}=\sqrt{\sum\limits_{i=1}^{n}x_i^2}=\sqrt{x_1^2+...+x_n^2}\geq\max\limits_{i=1,...,n}\module{x_i}$$
+        \item $$\norm{x}=\sqrt{\sum\limits_{i=1}^{n}x_i^2}=\sqrt{x_1^2+...+x_n^2}\leq$$
+        $$\leq\sqrt{n\cdot\max\limits_{i=1,...,n}x_i^2}=\sqrt{n}\max\limits_{i=1,...,n}\module{x_i}$$
+    \end{enumerate}
+    
+\end{proof}
+
+\newpage
+\begin{theorem}{(покоординатная сходимость)}\\
+    $$\lim\limits_{k\to\infty}x^{(k)}=a\iff \forall i=1,...,n:\lim\limits_{k\to\infty}x^{(k)}_i=a_i$$
+\end{theorem}
+
+\begin{proof}
+
+    Воспользуемся неравенствами $$\max\limits_{i=1,...,n}\module{x_i}\leq\norm{x}\leq\sqrt{n}\max\limits_{i=1,...,n}\module{x_i}$$
+    
+    ($\implies$)
+    
+    По усл-ю: $\lim\limits_{k\to\infty}x^{(k)}=a$
+
+    Тогда $$0\leq\module{x_i^{(k)}-a_i}\leq\max\limits_{i=1,...,n}\module{x_i^{(k)}-a_i}\leq\norm{x^{(k)}-a}\to0,\, k\to\infty$$
+
+    Значит $$\forall i=1,...,n:\lim\limits_{k\to\infty}x^{(k)}_i=a_i$$
+    
+    \vspace{20pt}
+    ($\impliedby$)
+
+    По усл-ю $\forall i=1,...,n:\lim\limits_{k\to\infty}x^{(k)}_i=a_i$
+
+    Тогда $$0\leq\norm{x^{(k)}-a}\leq\sqrt{n}\cdot\max\limits_{i=1,...,n}\module{x_i^{(k)}-a_i}\to0,\,k\to\infty$$
+
+    Значит $$\lim\limits_{k\to\infty}x^{(k)}=a$$
+    
+\end{proof}
+
+\newpage
+\begin{not_stated_env}{Пример }
+    $x^{(k)}=\big(\sqrt{k+1}-\sqrt{k},\; \frac{k-1}{k},\; \frac{2k^2-1}{k^2},\; (1+\frac{1}{k})^k\big)$
+
+    \begin{enumerate}
+        \item $\lim\limits_{k\to\infty}(\sqrt{k+1}-\sqrt{k})=0$
+        \item $\lim\limits_{k\to\infty}\frac{k-1}{k}=1$
+        \item $\lim\limits_{k\to\infty}\frac{2k^2-1}{k^2}=2$
+        \item $\lim\limits_{k\to\infty}(1+\frac{1}{k})^k=e$
+    \end{enumerate}
+    $\therefore \lim\limits_{k\to\infty}x^{(k)}=(0,1,2,e)$
+\end{not_stated_env}
+
+\begin{remark}
+    Если х.б. одна координата в-ра не имеет предела, то последовательность в-ров также не имеет предела
+\end{remark}
+
+\subsubsection{Фундаментальная последовательность}
+\begin{definition}
+    $x^{(k)}$ - фундаментальна$\iff$ $$\forall\varepsilon>0\;\exists n_\varepsilon\in\mathbb{N}: \forall k,m\geq n_\varepsilon\;(\norm{x^{(k)}-x^{(m)}}<\varepsilon)$$
+\end{definition}
+
+\begin{statement}
+    Посл-ть сх-ся $\implies$ посл-ть фунд-на
+\end{statement}
+
+\begin{proof}
+
+    Пусть $$\lim\limits_{k\to\infty}x^{(k)}=a \implies \forall\varepsilon>0\;\exists n_\varepsilon\in\mathbb{N}: \forall n\geq n_\varepsilon\;(\norm{x^{(k)}-a}<\frac{\varepsilon}{2})$$
+
+    Тогда $$\norm{x^{(k)}-x^{(m)}}<\norm{x^{(k)}-a}+\norm{a-x^{(m)}}<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon$$
+
+    Значит $x^{(k)}$ фунд-на по опр-ю
+    
+\end{proof}
+
+\newpage
+\begin{definition}
+    Пространство полно $\iff$ всякая фунд-ая посл-ть стремится к эл-ту из этого пр-ва
+\end{definition}
+
+\vspace{20pt}
+\begin{theorem}{(о единственности предела)}
+    $$\lim\limits_{k\to\infty}x^{(k)}=a,\lim\limits_{k\to\infty}x^{(k)}=b \implies a=b$$
+\end{theorem}
+
+\begin{proof}
+
+    Предположим $\exists a,b\in\mathbb{R}^n, a\neq b: \lim\limits_{k\to\infty}x^{(k)}=a,\lim\limits_{k\to\infty}x^{(k)}=b$
+
+    Тогда $$0<\norm{a-b}\leq\norm{x^{(k)}-a}+\norm{x^{(k)}-b}\to0,k\to\infty$$
+
+    Значит $a=b$ - противоречие
+    
+\end{proof}
+
+\newpage
+\subsection{Шары в $\mathbb{R}^n$}
+
+Пусть $a\in\mathbb{R}^n,\,R>0$
+
+\vspace{10pt}
+\begin{definition}
+    Открытый шар: $$B_R(a)=\{ x\in\mathbb{R}^n \,\vert\, \norm{x-a}<R \}=\{ x\in\mathbb{R}^n \,\vert\, \rho(x,a)<R \}$$
+\end{definition}
+
+\begin{definition}
+    Закрытый шар: $$\overline{B}_R(a)=\{ x\in\mathbb{R}^n \,\vert\, \norm{x-a}\leq R \}=\{ x\in\mathbb{R}^n \,\vert\, \rho(x,a)\leq R \}$$
+\end{definition}
+
+\begin{definition}
+    $\forall R>0:$
+    $$B(x)\text{ - окрестность точки $x\in\mathbb{R}^n$}$$
+    $$\mathring{B}(x)=B(x)\setminus\{x\}\text{ - проколотая окрестность точки $x\in\mathbb{R}^n$}$$
+\end{definition}
+
+\vspace{20pt}
+\noindentПусть $M\subset\mathbb{R}^n$
+
+\vspace{10pt}
+\begin{definition}
+    $$M\text{ - открыто}\iff \exists\varepsilon>0: \forall x\in M\;(B_\varepsilon(x)\subset M)$$
+\end{definition}
+
+\begin{remark}
+    $x$ - внутренняя точка $M$
+\end{remark}
+
+\begin{definition}
+    $\mathring{M}=\interior{M}\subset M$ - внутренность $M$ - совокупность внутренних точек $M$ ($\interior$ от interior)
+\end{definition}
+
+\newpage
+\begin{statement}
+    $B_R(a)$ - открытое мн-во
+\end{statement}
+
+\begin{proof}
+
+    Пусть $$x\in B_R(a),\;\varepsilon=R-\rho(x,a)>0, \;\tilde{x}\in B_\varepsilon(x)$$
+
+    Тогда $$\rho(\tilde{x},a)\leq\rho(\tilde{x},x)+\rho(x,a)<\varepsilon+\rho(x,a)=R-\rho(x,a)+\rho(x,a)=R$$
+
+    Значит $$\forall \tilde{x}\in B_\varepsilon(x): \rho(\tilde{x},a)<R \implies B_\varepsilon(x)\subset B_R(a)\subset\mathbb{R}^n$$
+    
+\end{proof}
+
+\begin{definition}
+    $a\text{ - предельная точка }M \iff \forall\varepsilon>0: B_\varepsilon(a)\cap M\neq \varnothing$
+\end{definition}
+
+\begin{definition}
+    $M'$ - замыкание $M$ - множество всех предельных точек $M$
+\end{definition}
+\begin{definition}
+    $\overline{M}=\mathring{M}\cup M'$ - замкнутое мн-во
+\end{definition}
+    
+\end{document}
