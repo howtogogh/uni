@@ -52,7 +52,7 @@
 % \date{}
 % \maketitle
 
-\section{Функции от $n$ переменных.\\Многомерный анализ}
+\section{Многомерный анализ}
 
 \subsection{Пространство $\mathbb{R}^n$}
 \begin{definition}
@@ -310,7 +310,7 @@
 
     Тогда $$\rho(\tilde{x},a)\leq\rho(\tilde{x},x)+\rho(x,a)<\varepsilon+\rho(x,a)=R-\rho(x,a)+\rho(x,a)=R$$
 
-    Значит $$\forall \tilde{x}\in B_\varepsilon(x): \rho(\tilde{x},a)<R \implies B_\varepsilon(x)\subset B_R(a)\subset\mathbb{R}^n$$
+    Значит $$\forall \tilde{x}\in B_\varepsilon(x): \rho(\tilde{x},a)<R \implies B_\varepsilon(x)\subset B_R(a)$$
     
 \end{proof}
 
@@ -324,5 +324,215 @@
 \begin{definition}
     $\overline{M}=\mathring{M}\cup M'$ - замкнутое мн-во
 \end{definition}
+
+\newpage
+\subsection{Функции $n$ переменных}
+
+Пусть $f:E\to\mathbb{R}^n$, $E\subset\mathbb{R}^n$, $a\in E'$ - предельная точка, $A\in\mathbb{R}^n$
+
+\begin{definition}
+
+    \textbf{(Коши)} $\lim\limits_{x\to a}f(x)=A\iff$
+    $$\forall\varepsilon>0\;\exists\delta_\varepsilon>0:\;
+    \forall x\in E\;\big(0<\norm{x-a}<\delta_\varepsilon\implies
+    \|f(x)-A\|<\varepsilon\big)$$
+
+    \textbf{(Гейне)} $\lim\limits_{x\to a}f(x)=A\iff$
+    $$\forall\{x^{(k)}\}_{k=1}^{\infty}\subset E\setminus\{a\}:\;
+    \big(\lim\limits_{k\to\infty}x^{(k)}=a \implies \lim\limits_{k\to\infty}f(x^{(k)})=A\big)$$
     
+\end{definition}
+
+\subsubsection{Повторные пределы}
+
+\begin{definition}
+    $\lim\limits_{\substack{x\to a \\ y\to b}}f(x,y)=A$ - двойной предел $\iff$
+    $$\forall\varepsilon>0\; \exists\delta_\varepsilon>0: \forall x,y\in E\;\big( 0<\norm{(x,y)-(a,b)}<\delta_\varepsilon\implies \norm{f(x,y)-A}<\varepsilon \big)$$
+\end{definition}
+
+\begin{definition}
+    $\lim\limits_{y\to b}\left(\lim\limits_{x\to a}f(x,y)\right)=C$ - повторный предел $\iff$
+    \begin{enumerate}
+        \item $$\exists\delta>0:\forall y\in E\;\big(0<\|y-b\|<\delta\implies\exists\lim_{x\to a}f(x,y)=\varphi(y)\big).$$
+        \item $$\forall\varepsilon>0\;\exists\delta_\varepsilon>0:\;\forall y\in E\;\big(0<\norm{y-b}<\delta_\varepsilon\implies\norm{\varphi(y)-C}<\varepsilon\big).$$
+    \end{enumerate}
+\end{definition}
+
+\subsubsection{Непрерывность в точке}
+
+\begin{definition}
+    $f(x)$ непр-на в т. $x^0\in\mathbb{R}^n \iff \lim\limits_{x\to x^0}f(x)=f(x^0)$
+\end{definition}
+
+\newpage
+\subsection{Кривые в $\mathbb{R}^n$}
+
+Пусть $M\subset\mathbb{R}^n$, $x_1=x_1(t),...,x_n=x_n(t)$, $t\in[\alpha,\beta]$
+
+\begin{definition}
+    $\Gamma=(x_1,...,x_n)\in\mathbb{R}^n$, $x_i=x_i(t)$, $t\in[\alpha,\beta]$, - кривая в $\mathbb{R}^n$    
+\end{definition}
+
+\vspace{10pt}
+
+\begin{definition}
+    $f\text{ непр-на на }E \iff \forall x^0\in E: \lim\limits_{x\to x^0}f(x)=f(x^0)$
+\end{definition}
+
+\begin{theorem}{(Больцано-Коши)}
+
+    Пусть $E\subset\mathbb{R}^n$ линейно связно, $f:E\to\mathbb{R}$ непрерывна, $A=f(a)$, $B=f(b)$, $a=\Gamma(\alpha)$, $b=\Gamma(\beta)$
+    
+    Тогда
+    $$\forall a,b\in E\;\forall C\in\mathbb{R}:\;
+    \big(A<C<B \implies \exists \tilde{x}\in E: f(\tilde{x})=C\big),$$
+    
+\end{theorem}
+
+\begin{proof}
+
+    $x_i(t)$ непр-на на $[\alpha, \beta]$, $f$ непр-на $E$ $\implies$ $$\tilde{f}(t)=f(\Gamma(t))$$ непр-на на $[\alpha,\beta]$, как суперпозиция непр-ных ф-й
+
+    Для $\tilde{f}(t)$ верна т. Б.-К. в одномерном случае на $[\alpha,\beta]$ 
+    $$\forall C\in(A,B)\;\exists\tilde{t}\in(\alpha,\beta):\tilde{f}(\tilde{t})=C$$
+    
+    Тогда $$\exists \tilde{x}=x(\tilde{t})\in E: f(\tilde{x})=C$$
+    
+\end{proof}
+
+\newpage
+\subsection{Частные производные}
+
+Пусть $(x,y)\in\mathbb{R}^2$,
+$$\Delta_x u=u(x+\Delta x, y)-u(x,y)$$
+$$\Delta_y u=u(x, y+\Delta y)-u(x,y)$$
+
+- частные приращения по $x,y$ для $u$ соот-но
+
+\vspace{10pt}
+\begin{definition}
+    $$u_x(x,y)=\frac{\partial u}{\partial x}(x,y)=\lim\limits_{\Delta x\to 0}\frac{u(x+\Delta x, y)-u(x,y)}{\Delta x}$$
+    $$u_y(x,y)=\frac{\partial u}{\partial y}(x,y)=\lim\limits_{\Delta y\to 0}\frac{u(x, y+\Delta y)-u(x,y)}{\Delta y}$$
+
+    - частные производные 1-го порядка 
+\end{definition}
+
+\begin{remark}
+    Для $u_x$ берем фиксированный $y$, аналогично для $u_y$ берем фиксированный $x$
+\end{remark}
+
+\begin{statement}
+    Частную производную порядка $n$ можно найти как частную производную порядка $(n-1)$, например:
+    $$u_{xx}=(u_x)_x,\;u_{yx}=(u_y)_x$$
+\end{statement}
+
+\begin{not_stated_env}{Пусть}
+    $\frac{\partial}{\partial x}$ - оператор диф-я по $x$
+\end{not_stated_env}
+
+\newpage
+\subsection{Дифференцируемость ф-ии $n$ переменных}
+
+Пусть $E\subset\mathbb{R}^n$ - открытое мн-во, $x=(x_1,...,x_n)\in E$ - произвольная точка, $$\Delta u=u(x_1+\Delta x_1,..., x_n+\Delta x_n)-u(x_1,...,x_n)$$ - полное приращение в т. $(x_1,...,x_n)$    
+
+\vspace{10pt}
+\begin{definition}
+    $u$ - диф-ма в т. $(x_1,...,x_n)$ $\iff$
+    $$\Delta u=\sum\limits_{i=1}^{n}A_i\Delta x_i+o(\norm{\Delta x}),$$
+
+    где $A_i\in\mathbb{R}$
+\end{definition}
+
+\vspace{10pt}
+\begin{theorem}{(необходимое усл-е диф-ти)}
+    $$\text{$u$ диф-ма в точке }x=(x_1,...,x_n) \implies \frac{\partial u}{\partial x_1}=A_1,...,\frac{\partial u}{\partial x_n}=A_n$$
+\end{theorem}
+
+\begin{proof}
+
+    Рассмотрим $$\Delta u=u(x_1+\Delta x_1,..., x_n+\Delta x_n)-u(x_1,...,x_n)=\sum\limits_{i=1}^{n}A_i\Delta x_i+o(\norm{\Delta x})$$
+
+    Положим $\Delta x_i=0,\; i=2,...,n$, тогда $$\Delta u=u(x_1+\Delta x_1, x_2,..., x_n)-u(x_1,...,x_n)=A_1\Delta x_1+o(\module{\Delta x_1})$$
+
+    Поделим на $\Delta x_1$ и перейдем к пределу при $\Delta x_1\to0$
+
+    $$\lim\limits_{\Delta x_1\to0}\frac{u(x_1+\Delta x_1, x_2,..., x_n)-u(x_1,...,x_n)}{\Delta x_1}=\frac{\partial u}{\partial x_1}=A_1$$
+    %$$\frac{\partial u}{\partial x_1}=A_1$$
+
+    Аналогично найдем частные производные по остальным компонентам
+    
+\end{proof}
+
+\newpage
+\begin{theorem}{(достаточное усл-е диф-ти)}
+    $$\frac{\partial u}{\partial x_1},...,\frac{\partial u}{\partial x_n}\text{ - непр-ны в точке $x=(x_1,...,x_n)$} \implies u\text{ диф-ма в точке $x$}$$
+\end{theorem}
+
+\begin{proof}
+
+    Заметим
+    $$\Delta u=u(x_1+\Delta x_1,..., x_n+\Delta x_n)-u(x_1,...,x_n)=$$
+    $$=\sum_{i=1}^{n}\Big[
+    u(x_1+\Delta x_1,\dots,x_{i-1}+\Delta x_{i-1},\,x_i+\Delta x_i,\,x_{i+1},\dots,x_n)-$$
+    $$-u(x_1+\Delta x_1,\dots,x_{i-1}+\Delta x_{i-1},\,x_i,\,x_{i+1},\dots,x_n)
+    \Big].$$
+
+    По одномерной теореме Лагранжа о конечных приращениях:
+    $$\frac{f(b)-f(a)}{b-a}=f'(c)$$
+
+    Возьмем $c=a+\theta(b-a)$, $\theta\in[0,1]$
+    $$f(b)-f(a)=f'(a+\theta(b-a))(b-a)$$
+
+    Тогда
+    $$\Delta u=\sum_{i=1}^{n}\frac{\partial u}{\partial x_i}\big(x_1+\Delta x_1,\dots,x_{i-1}+\Delta x_{i-1},x_i+\theta_i\Delta x_i,x_{i+1},\dots,x_n\big)\Delta x_i,$$ 
+    
+    \newpage
+    Положим $$\frac{\partial u}{\partial x_i}\big(x_1+\Delta x_1,\dots,x_{i-1}+\Delta x_{i-1},x_i+\theta_i\Delta x_i,x_{i+1},\dots,x_n\big)=\frac{\partial u}{\partial x_i}(x_1,...,x_n)+\varepsilon_i,$$
+
+    Имеем
+    $$\Delta u=\sum\limits_{i=1}^{n}\Big[ \frac{\partial u}{\partial x_i}(x_1,...,x_n)+\varepsilon_i \Big]\Delta x_i,\;\lim\limits_{\norm{\Delta x}\to0}\varepsilon_i=0$$
+
+    Докажем, что $\lim\limits_{\norm{\Delta  x}\to0}\sum\limits_{i=1}^{n}\varepsilon_i\Delta x_i=0$
+
+    Нер-во К.-Б.:
+    $$\module{\sum\limits_{i=1}^{n}\varepsilon_i\Delta x_i}\leq\sum\limits_{i=1}^{n}\module{\varepsilon_i}\module{\Delta x_i}\leq\big(\sum\limits_{i=1}^{n}\module{\varepsilon_i}\big)\norm{\Delta x}\to0,\; \norm{\Delta x}\to0$$
+
+    Значит
+    $$\sum\limits_{i=1}^{n}\varepsilon_i\Delta x_i=o(\norm{\Delta x})$$
+
+    Имеем
+    $$\Delta u=\sum\limits_{i=1}^{n} \frac{\partial u}{\partial x_i}(x_1,...,x_n)\Delta x_i+o(\norm{\Delta x}),$$
+
+    т.е. $u$ диф-ма в точке $x$
+
+\end{proof}
+
+\newpage
+\subsection{Касательная, плоскость, нормаль}
+
+Пусть $E\subset\mathbb{R}^n$ - открытое мн-во, $x^0=(x_1^0,...,x_n^0)\in E$ - произвольная фиксированная точка, $u:E\to\mathbb{R}$.\\
+Положим $$S=\Big\{ \big(x_1,...,x_n,u(x_1,...,x_n)\big) \,|\, x\in E \Big\}\subset\mathbb{R}^{n+1}$$
+
+Т.е. если $S$ это некоторая поверхность в $\mathbb{R}^{n+1}$, то $E$ это её тень в $\mathbb{R}^n$ 
+
+\vspace{10pt}
+\begin{definition}
+    Касательная плоскость к $S$ в т. $M_0=(x^0,u(x^0))$ - плоскость, содержащая все касательные к кривым, проходящим ч-з $M_0$ на $S$
+\end{definition}
+
+\begin{definition}
+    Нормаль к $S$ ч-з $M_0$ - прямая, проходящая ч-з т. $M_0$ и перпендикулярная касательной плоскости к $S$
+\end{definition}
+
+\begin{definition}
+Уравнение касательной плоскости к $S$ в точке $M_0$: $$z-u(x^0)=\sum_{i=1}^{n}\frac{\partial u}{\partial x_i}(x^0)(x_i-x_i^0).$$
+\end{definition}
+
+\begin{statement}
+Геометрический смысл: $\frac{\partial u}{\partial x_i}(x^0)$ равен тангенсу угла наклона касательной к сечению $S$ при фиксированных всех координатах, кроме $x_i$, к положительному направлению оси $Ox_i$
+\end{statement}
+
+
+
+
 \end{document}
