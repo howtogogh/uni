@@ -44,6 +44,7 @@
 \newcommand{\module}[1]{\vert #1 \vert}
 
 \DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\gradient}{grad}
 
 \begin{document}
 
@@ -531,6 +532,171 @@ $$\Delta_y u=u(x, y+\Delta y)-u(x,y)$$
 \begin{statement}
 Геометрический смысл: $\frac{\partial u}{\partial x_i}(x^0)$ равен тангенсу угла наклона касательной к сечению $S$ при фиксированных всех координатах, кроме $x_i$, к положительному направлению оси $Ox_i$
 \end{statement}
+
+\newpage
+\subsection{Производная сложной ф-ии $n$ переменных}
+
+Пусть $E\subset\mathbb{R}^n$ - открытое мн-во, $f:E\to\mathbb{R}$ - диф-ма в т. $x=(x_1,...,x_n)\in E$,\;$x_1=x_1(t),...,x_n=x_n(t)$ диф-мы по $t$
+
+\vspace{20pt}
+\begin{statement}
+    $F(t)=f(x_1(t),...,x_n(t))$ диф-ма по $t$ и $$F'(t)=\sum\limits_{i=1}^{n}\frac{\partial f}{\partial x_i}(x_1,...,x_n)\cdot x_i'(t)$$
+\end{statement}
+
+\begin{proof}
+
+    $$F'(t)=\lim_{\Delta t\to0}\frac{F(t+\Delta t)-F(t)}{\Delta t}$$
+
+    Заметим, что
+    $$\Delta F=F(t+\Delta t)-F(t)=f(x_1(t+\Delta t),\dots,x_n(t+\Delta t))-f(x_1(t),\dots,x_n(t))=$$
+    $$=\sum_{i=1}^{n}\Big[f(x_1(t+\Delta t),\dots,x_i(t+\Delta t),x_{i+1}(t),\dots,x_n(t))-$$
+    $$-f(x_1(t+\Delta t),\dots,x_{i-1}(t+\Delta t),x_i(t),x_{i+1}(t),\dots,x_n(t))\Big]$$
+
+    Поделим на $\Delta t$ и перейдём к пределу:
+    $$\frac{\Delta F}{\Delta t}=\sum_{i=1}^{n}\frac{
+    f(\dots,x_i(t+\Delta t),\dots)-f(\dots,x_i(t),\dots)}{\Delta t}\implies$$
+    $$\implies F'(t)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(x_1(t),\dots,x_n(t))\,x_i'(t).$$
+    
+\end{proof}
+
+\begin{consequence}
+    $f$ диф-ма в $(u,v)$, где $u=u(x,y),v=v(x,y)$ - диф-мые ф-ии, то $$\frac{\partial f}{\partial x}=\frac{\partial f}{\partial u}\cdot\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\cdot\frac{\partial v}{\partial x},\quad \frac{\partial f}{\partial y}=\frac{\partial f}{\partial u}\cdot\frac{\partial u}{\partial y}+\frac{\partial f}{\partial v}\cdot\frac{\partial v}{\partial y}$$
+\end{consequence}
+
+\newpage
+\subsection{Градиент}
+
+Пусть $u=u(x_1,...,x_n)$ диф-ма в т. $x^0=(x_1^0,...,x_n^0)\in\mathbb{R}^n$
+
+\begin{definition}
+    $$\gradient u=\sum\limits_{i=1}^{n}\frac{\partial u}{\partial x_i}(x^0)\cdot e_i$$ - градиент ф-ии $u$ в т. $x^0$, $e_i$ - базисные в-ры $\mathbb{R}^n$
+\end{definition}
+
+\begin{definition}
+    $$\nabla=\sum\limits_{i=1}^{n}\frac{\partial}{\partial x_i}\cdot e_i\text{ - оператор Набла}$$
+\end{definition}
+
+\begin{statement}
+    $\nabla u=\gradient u$
+\end{statement}
+
+\subsubsection{Производная по направлению}
+
+Пусть $\vec n=\sum\limits_{i=1}^{n}\vec {e_i}\cos\alpha_i$ - в-р в $\mathbb{R}^n$, где $\alpha_i=(\widehat{\vec{n},\vec{e_i}})$, $\vec{e_i}$ - базисные в-ры, $$\module{\vec{n}}=1\iff \sum\limits_{i=1}^{n}\cos^2\alpha_i=1$$
+
+\begin{definition}
+    $$\frac{\partial u}{\partial \vec{n}}=\sum\limits_{i=1}^{n}\frac{\partial u}{\partial x_i}\cdot \cos\alpha_i=(\nabla u, \vec{n})=\module{\nabla u}\cdot\module{\vec n}\cdot\cos(\widehat{\nabla u, \vec n})$$ - производная $u$ по направлению $\vec{n}$
+\end{definition}
+
+\newpage
+\subsection{Дифференциалы высших порядков}
+
+Пусть ф-я $u=u(x,y)$ имеет вторые производные $u_{xx},u_{xy},u_{yx},u_{yy}$
+
+Тогда диф-ал 2-го порядка ф-ии $u$: $$d^2u=d(du)=d(u_xdx+u_ydy)=d(u_xdx)+d(u_ydy)=$$$$=(u_{xx}dx+u_{xy}dy)dx+u_xd^2x+(u_{yy}dy+u_{yx}dx)dy+u_yd^2y=$$$$=u_{xx}(dx)^2+u_{yy}(dy)^2+2u_{xy}dxdy+u_xd^2x+u_yd^y$$
+
+Если $x,y$ - независимые переменные, то $d^2x=d^2y=0$, тогда $$d^2u=u_{xx}(dx)^2+u_{yy}(dy)^2+2u_{xy}dxdy=(dx\frac{d}{dx}+dy\frac{d}{dy})^2u$$
+
+Если сущ-ют производные до $k$-го порядка включительно, то $$d^ku=(dx\frac{\partial}{\partial x}+dy\frac{\partial}{\partial y})^ku$$
+
+\newpage
+\subsection{Формула Тейлора с остаточным членом в форме Лагранжа}
+
+Пусть в $\mathbb{R}^n$ дана точка $P_0=(x_1^0,...,x_n^0)$ и $\delta>0$
+
+\vspace{20pt}
+\begin{theorem}{(ф-ла Тейлора с остатком в форме Лагранжа)}
+
+    $\forall P=(x_1,...,x_n)\in B_\delta(P_0):$
+    $$f(P)=\sum\limits_{p=0}^{k-1}\frac{1}{p!}\big( \sum\limits_{i=1}^{n}\Delta x_i\frac{\partial}{\partial x_i} \big)^p f(P_0)+\frac{1}{k!}\big( \sum\limits_{i=1}^{n}\Delta x_i\frac{\partial}{\partial x_i} \big)^k f(\varepsilon),$$ где $\;\Delta x_i=x_i-x_i^0,\;\varepsilon=P_0+t(P-P_0),\; t\in[0,1]$
+    
+\end{theorem}
+
+\begin{proof}
+
+    $F(t)=f(P_0+t(P-P_0))$, $t\in[0,1]$
+    $$F(t)=F(0)+F'(0)t+F''(0)\frac{t^2}{2!}+...+F^{(k-1)}(0)\frac{t^{k-1}}{(k-1)!}+F^{(k)}(\varepsilon)\frac{t^k}{k!},$$ где $\varepsilon\in(0,1)$
+    $$F(0)=f(P_0)\implies F'(0)=f(P_0)\sum\limits_{i=1}^{n}\Delta x_i\frac{\partial}{\partial x_i}$$
+
+    что блять происходит я не понимаю
+
+\end{proof}
+
+\newpage
+\subsection{Экстремумы ф-ий $n$ переменных}
+
+\begin{definition}
+    $M_0\in\mathbb{R}^n$ - локальный минимум ф-ии $u=u(x_1,...,x_n)\iff$ $$\exists\delta>0\;\forall M\in B_\delta(M_0):u(M)\geq u(M_0)$$
+\end{definition}
+
+\begin{definition}
+    $M_0\in\mathbb{R}^n$ - локальный максимум ф-ии $u=u(x_1,...,x_n)\iff$ $$\exists\delta>0\;\forall M\in B_\delta(M_0):u(M)\leq u(M_0)$$
+\end{definition}
+
+\begin{theorem}{(Необходимое условие локального экстремума)}
+
+    $M_0=(x_1^0,...,x_n^0)$ - лок. экстремум, $u$ диф-ма в $M_0\implies$ $$\forall i=1,...,n:\frac{\partial u}{\partial x_i}(M_0)=0$$    
+    
+\end{theorem}
+
+\begin{proof}
+
+    Пусть $M_0=(x_1^0,...,x_n^0)$ локальный экстремум
+
+    Зафиксируем все координаты кроме $k$-той и будем рассматривать ф-ю одной переменной $$\varphi(x_k)=u(x_1^0,...,x_{k-1}^0,x_{k},x_{k+1}^0,...,x_n^0)$$
+
+    Ф-я $\varphi(x_k)$ будет иметь лок. экстремум при $x_k=x_k^0$
+
+    Тогда $$\varphi'(x_k^0)=\frac{\partial u}{\partial x_k}(M_0)=0$$
+
+    Аналогично получим: $$\forall i=1,...,n:\frac{\partial u}{\partial x_i}(M_0)=0$$
+    
+\end{proof}
+
+\begin{definition}
+    $M_0$ - критическая точка $u=u(x_1,...,x_n)\iff$ $$\forall i=1,...,n: u'_{x_i}=0$$
+\end{definition}
+
+\newpage
+\subsubsection{Достаточное условие локального экстремума}
+
+Пусть $M_0$ - критическая точка функции $u$ и $u$ дважды дифференцируема в окрестности $M_0$
+
+\vspace{10pt}
+\begin{definition}
+    $$d^2u=\sum_{i,j=1}^{n}\frac{\partial^2 u}{\partial x_i\partial x_j}(M_0)\,\Delta x_i\Delta x_j$$ - второй дифференциал
+\end{definition}
+
+\begin{statement}{(достаточное условие экстремума)}
+    \begin{enumerate}
+        \item Если форма $d^2u$ положительно определена ($d^2u>0$
+        при $\Delta x\ne0$), то $M_0$ - точка локального минимума.
+        \item Если форма $d^2u$ отрицательно определена ($d^2u<0$
+        при $\Delta x\ne0$), то $M_0$ - точка локального максимума.
+        \item Если $d^2u$ знаконеопределена, то экстремума в $M_0$ нет.
+        \item Если $d^2u$ вырождена (полуопределена), то требуется дополнительное исследование.
+    \end{enumerate}
+\end{statement}
+
+\newpage
+\begin{definition}
+    Матрицей Гессе функции $u$ в точке $M_0$ называется матрица вторых частных производных
+    $$H(M_0)=\begin{pmatrix}
+        u_{x_1x_1}(M_0) & u_{x_1x_2}(M_0) & \cdots & u_{x_1x_n}(M_0)\\
+        u_{x_2x_1}(M_0) & u_{x_2x_2}(M_0) & \cdots & u_{x_2x_n}(M_0)\\
+        \vdots & \vdots & \ddots & \vdots\\
+        u_{x_nx_1}(M_0) & u_{x_nx_2}(M_0) & \cdots & u_{x_nx_n}(M_0)
+    \end{pmatrix}$$
+\end{definition}
+
+\begin{statement}{(критерий Сильвестра)}
+    \begin{enumerate}
+        \item $d^2u>0\iff \forall i=1,...,n: \Delta_i>0\text{ (лок. min)}$
+        \item $d^2u<0\iff \forall i=1,...,n:(-1)^i\Delta_i>0\text{ (лок. max)}$
+    \end{enumerate}
+    где $\Delta_i$ - $i$-ый угловой минор соотв. матрицы Гессе
+\end{statement}
+
 
 
 
